@@ -1,0 +1,19 @@
+[Unit]
+Description=SafeGuard memory monitor
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+Type=notify
+ExecStart=%h/.local/bin/safeguard --daemon
+ExecStopPost=%h/.local/bin/safeguard --restore
+Restart=on-failure
+RestartSec=3s
+TimeoutStartSec=20s
+TimeoutStopSec=8s
+WatchdogSec=20s
+Slice=background.slice
+LimitCORE=0
+
+[Install]
+WantedBy=graphical-session.target

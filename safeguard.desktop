@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=SafeGuard
+GenericName=Memory Monitor
+Comment=Watch available RAM and resume paused applications
+Exec=safeguard
+Icon=safeguard
+Terminal=false
+Categories=System;Monitor;
+Keywords=Memory;RAM;Recovery;Pause;
+Actions=Demo;Resume;
+
+[Desktop Action Demo]
+Name=Preview recovery
+Exec=safeguard --demo
+
+[Desktop Action Resume]
+Name=Resume everything
+Exec=safeguard --resume
